@@ -1,0 +1,4 @@
+{$CADDY_HOSTS:localhost} {
+	encode zstd gzip
+	reverse_proxy monic-app:8080
+}
