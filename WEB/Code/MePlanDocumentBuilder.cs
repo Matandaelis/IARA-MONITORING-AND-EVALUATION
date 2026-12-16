@@ -347,7 +347,13 @@ namespace Monic.Web.Code
             AddExcelMetaRow(wsOverview, ref rowIdx, "Target Indirect Beneficiaries", project.TargetIndirectBeneficiaries?.ToString("N0") ?? "0");
             AddExcelMetaRow(wsOverview, ref rowIdx, "Current Phase", project.CurrentPhase ?? "Implementation");
             AddExcelMetaRow(wsOverview, ref rowIdx, "Theory of Change", logFrame?.TheoryOfChange?.Name ?? "Standard Causal Pathway");
-            wsOverview.Cells.AutoFitColumns();
+            if (wsOverview.Dimension != null)
+            {
+                for (int column = 1; column <= wsOverview.Dimension.End.Column; column++)
+                {
+                    wsOverview.Column(column).Width = 18;
+                }
+            }
 
             // Sheet 2: 4x4 LogFrame Matrix
             var wsLf = xls.Workbook.Worksheets.Add("4x4 LogFrame Matrix");
@@ -426,7 +432,13 @@ namespace Monic.Web.Code
                     }
                 }
             }
-            wsLf.Cells.AutoFitColumns();
+            if (wsLf.Dimension != null)
+            {
+                for (int column = 1; column <= wsLf.Dimension.End.Column; column++)
+                {
+                    wsLf.Column(column).Width = 18;
+                }
+            }
 
             // Sheet 3: PIRS Catalog
             var wsPirs = xls.Workbook.Worksheets.Add("PIRS Catalog");
@@ -455,7 +467,13 @@ namespace Monic.Web.Code
                 wsPirs.Cells[pirsRow, 10].Value = ind.DataQualityProtocol;
                 pirsRow++;
             }
-            wsPirs.Cells.AutoFitColumns();
+            if (wsPirs.Dimension != null)
+            {
+                for (int column = 1; column <= wsPirs.Dimension.End.Column; column++)
+                {
+                    wsPirs.Column(column).Width = 18;
+                }
+            }
 
             // Sheet 4: DQA Protocol & Active CAPs
             var wsCaps = xls.Workbook.Worksheets.Add("DQA & CAPs Tracker");
@@ -479,7 +497,13 @@ namespace Monic.Web.Code
                 wsCaps.Cells[capRow, 5].Value = cap.Status.ToString();
                 capRow++;
             }
-            wsCaps.Cells.AutoFitColumns();
+            if (wsCaps.Dimension != null)
+            {
+                for (int column = 1; column <= wsCaps.Dimension.End.Column; column++)
+                {
+                    wsCaps.Column(column).Width = 18;
+                }
+            }
 
             // Sheet 5: Beneficiary Feedback CFM Register
             var wsCfm = xls.Workbook.Worksheets.Add("Beneficiary Feedback Register");
@@ -507,7 +531,13 @@ namespace Monic.Web.Code
                 wsCfm.Cells[cfmRow, 9].Value = fb.ResolvedAtUtc?.ToString("yyyy-MM-dd HH:mm");
                 cfmRow++;
             }
-            wsCfm.Cells.AutoFitColumns();
+            if (wsCfm.Dimension != null)
+            {
+                for (int column = 1; column <= wsCfm.Dimension.End.Column; column++)
+                {
+                    wsCfm.Column(column).Width = 18;
+                }
+            }
 
             return xls.GetAsByteArray();
         }

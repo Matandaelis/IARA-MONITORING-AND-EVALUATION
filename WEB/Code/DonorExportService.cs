@@ -261,7 +261,13 @@ namespace Monic.Web.Code
                 rowIdx++;
             }
 
-            ws.Cells.AutoFitColumns();
+            if (ws.Dimension != null)
+            {
+                for (int column = 1; column <= ws.Dimension.End.Column; column++)
+                {
+                    ws.Column(column).Width = 18;
+                }
+            }
             return xls.GetAsByteArray();
         }
 
@@ -360,7 +366,13 @@ namespace Monic.Web.Code
                 }
             }
 
-            ws.Cells.AutoFitColumns();
+            if (ws.Dimension != null)
+            {
+                for (int column = 1; column <= ws.Dimension.End.Column; column++)
+                {
+                    ws.Column(column).Width = 18;
+                }
+            }
 
             // Sheet 2: ROM 5 Quality Criteria Assessment
             var wsCriteria = xls.Workbook.Worksheets.Add("ROM Quality Criteria");
@@ -398,7 +410,13 @@ namespace Monic.Web.Code
                 critRow++;
             }
 
-            wsCriteria.Cells.AutoFitColumns();
+            if (wsCriteria.Dimension != null)
+            {
+                for (int column = 1; column <= wsCriteria.Dimension.End.Column; column++)
+                {
+                    wsCriteria.Column(column).Width = 18;
+                }
+            }
             return xls.GetAsByteArray();
         }
 

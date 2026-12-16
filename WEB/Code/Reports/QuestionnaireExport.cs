@@ -429,8 +429,8 @@ namespace Monic.Web.Code.Reports
                     }
                 }
 
-                ws.Column(1).AutoFit();
-                ws.Column(2).AutoFit();
+                ws.Column(1).Width = 18;
+                ws.Column(2).Width = 18;
 
             }
 
@@ -480,15 +480,12 @@ namespace Monic.Web.Code.Reports
                         barChart.SetPosition(10, 200);
                         barChart.Legend.Remove();
                         barChart.Title.Text = $"Number of Responses";
-                        barChart.Title.Font.SetFromFont(new Font("Quite Sans", 12));
                         barChart.Title.Font.ComplexFont = "Quire Sans";
                         barChart.Title.Font.LatinFont = "Quire Sans";
-                        barChart.XAxis.Font.SetFromFont(new Font("Quite Sans", 12));
                         barChart.XAxis.Font.ComplexFont = "Quire Sans";
                         barChart.XAxis.Font.LatinFont = "Quire Sans";
                         barChart.XAxis.MinorTickMark = eAxisTickMark.None;
                         barChart.XAxis.MajorTickMark = eAxisTickMark.None;
-                        barChart.YAxis.Font.SetFromFont(new Font("Quite Sans", 12));
                         barChart.YAxis.Font.ComplexFont = "Quire Sans";
                         barChart.YAxis.Font.LatinFont = "Quire Sans";
                         barChart.YAxis.MinorTickMark = eAxisTickMark.None;
@@ -506,11 +503,9 @@ namespace Monic.Web.Code.Reports
                             pieChart.SetSize(500, 400);
                             pieChart.SetPosition(10, 850);
                             pieChart.Title.Text = $"% of Total Responses";
-                            pieChart.Title.Font.SetFromFont(new Font("Quite Sans", 12));
                             pieChart.Title.Font.ComplexFont = "Quire Sans";
                             pieChart.Title.Font.LatinFont = "Quire Sans";
                             pieChart.Legend.Position = eLegendPosition.Bottom;
-                            pieChart.Legend.Font.SetFromFont(new Font("Quite Sans", 12));
                             pieChart.Legend.Font.ComplexFont = "Quire Sans";
                             pieChart.Legend.Font.LatinFont = "Quire Sans";
                             pieChart.Series.Add(ExcelCellBase.GetAddress(2, 3, row, 3), ExcelCellBase.GetAddress(2, 1, row, 1));
@@ -519,14 +514,13 @@ namespace Monic.Web.Code.Reports
                             var series = (ExcelPieChartSerie)pieChart.Series[0];
                             series.DataLabel.ShowPercent = true;
                             series.DataLabel.Position = eLabelPosition.Center;
-                            series.DataLabel.Font.SetFromFont(new Font("Quite Sans", 12));
                             series.DataLabel.Font.ComplexFont = "Quire Sans";
                             series.DataLabel.Font.LatinFont = "Quire Sans";
                             pieChart.Series[0].Border.Width = 2;
                         }
 
-                        ws.Column(1).AutoFit();
-                        ws.Column(2).AutoFit();
+                        ws.Column(1).Width = 18;
+                        ws.Column(2).Width = 18;
                     }
                 }
             }
